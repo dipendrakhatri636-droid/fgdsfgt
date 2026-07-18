@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Instagram · profile preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- FORM -->
+  <div class="form-card">
+    <h2>✎ Edit profile</h2>
+    <form id="profileForm" novalidate>
+      <div class="form-group">
+        <label>Instagram username</label>
+        <input type="text" id="username" placeholder="username" value="johndoe">
+      </div>
+      <div class="form-group">
+        <label>Display name</label>
+        <input type="text" id="displayName" placeholder="John Doe" value="John Doe">
+      </div>
+      <div class="form-group">
+        <label>Bio</label>
+        <textarea id="bio" placeholder="Write something…" rows="2">✨ Creator &amp; dreamer</textarea>
+      </div>
+      <div class="form-group">
+        <label>Website</label>
+        <input type="url" id="website" placeholder="https://example.com" value="https://johndoe.design">
+      </div>
+      <div class="form-group">
+        <label>Profile picture</label>
+        <div class="file-upload-wrapper">
+          <input type="file" id="profilePic" accept="image/*">
+          <small>JPG, PNG</small>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Posts</label>
+          <input type="number" id="posts" value="42" min="0">
+        </div>
+        <div class="form-group">
+          <label>Followers</label>
+          <input type="number" id="followers" value="1234" min="0">
+        </div>
+        <div class="form-group">
+          <label>Following</label>
+          <input type="number" id="following" value="567" min="0">
+        </div>
+        <div class="form-group">
+          <label>Story highlights (comma)</label>
+          <input type="text" id="stories" placeholder="cat, travel, art" value="cat, travel, art">
+        </div>
+      </div>
+      <div id="formError" class="error-hint">⚠️ Please fill in all required fields.</div>
+      <button type="button" class="btn-primary" id="updatePreviewBtn">⟳ Update preview</button>
+    </form>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-card" id="previewCard">
+    <div class="preview-header">
+      <div class="profile-top">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23dbdbdb'/%3E%3Ctext x='50' y='55' font-size='18' font-family='sans-serif' fill='%238e8e8e' text-anchor='middle' dominant-baseline='middle'%3E📷%3C/text%3E%3C/svg%3E" alt="profile" class="profile-pic" id="previewPic">
+        <div class="profile-stats">
+          <div class="stat-item"><span class="stat-number" id="previewPosts">42</span><div class="stat-label">posts</div></div>
+          <div class="stat-item"><span class="stat-number" id="previewFollowers">1,234</span><div class="stat-label">followers</div></div>
+          <div class="stat-item"><span class="stat-number" id="previewFollowing">567</span><div class="stat-label">following</div></div>
+        </div>
+      </div>
+      <div class="profile-username" id="previewUsername">johndoe</div>
+      <div class="profile-displayname" id="previewDisplayname">John Doe</div>
+      <div class="profile-bio" id="previewBio">✨ Creator &amp; dreamer</div>
+      <a href="#" target="_blank" class="profile-website" id="previewWebsite">https://johndoe.design</a>
+      <div class="action-buttons">
+        <span class="action-btn follow">Follow</span>
+        <span class="action-btn message">Message</span>
+      </div>
+      <!-- story highlights -->
+      <div class="story-highlights" id="storyContainer"></div>
+    </div>
+
+    <!-- photo grid (3 columns) -->
+    <div class="photo-grid" id="photoGrid">
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0e0e0'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E📸%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23d4d4d4'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E🌄%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c8c8c8'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E🎨%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23bcbcbc'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E☕%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23b0b0b0'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E🌿%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+      <div class="grid-item"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23a4a4a4'/%3E%3Ctext x='50' y='55' font-size='28' font-family='sans-serif' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3E✨%3C/text%3E%3C/svg%3E" alt="placeholder"></div>
+    </div>
+
+    <!-- bottom navigation -->
+    <div class="bottom-nav">
+      <span class="nav-icon active">🏠</span>
+      <span class="nav-icon">🔍</span>
+      <span class="nav-icon">➕</span>
+      <span class="nav-icon">❤️</span>
+      <span class="nav-icon">👤</span>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
